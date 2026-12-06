@@ -96,7 +96,7 @@ jobs:
           name: dist
           path: dist
       - name: Install the built wheel
-        run:
+        run: |
           python -m pip install --no-index --only-binary :all: --find-links dist check-iso8601-version-string
       # run from the tests directory so that the installed package is tested, rather than the source checkout
       - run: cd tests && python -m unittest -v
