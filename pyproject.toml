@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "check-iso8601-version-string"
+dynamic = ["version"]  # see [tool.setuptools.dynamic]
+description = "A tool (and pre-commit hook) to check that ISO 8601 version strings (in `__version__`) are valid and set to today's date"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Simon Robinson", email = "simon@robinson.ac" }]
+requires-python = ">=3.6"
+keywords = ["pre-commit", "git", "hook", "version", "ISO 8601", "date"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Version Control :: Git",
+]
+
+[project.urls]
+Homepage = "https://github.com/simonrob/check-iso8601-version-string"
+Issues = "https://github.com/simonrob/check-iso8601-version-string/issues"
+
+[project.scripts]
+check-iso8601-version-string = "check_iso8601_version_string:main"
+
+[tool.setuptools]
+py-modules = ["check_iso8601_version_string"]
+
+[tool.setuptools.dynamic]
+# setuptools reads this statically (without importing the module), which is why it must be a plain string - it cannot
+# be `__version__` itself, because that ISO 8601 format (YYYY-MM-DD) is not a valid PEP 440 package version
+version = { attr = "check_iso8601_version_string.__package_version__" }
