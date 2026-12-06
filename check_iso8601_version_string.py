@@ -198,8 +198,8 @@ def _bound_names(node: ast.AST, in_comprehension: bool = False) -> Iterator[str]
         return
 
     if NAMED_EXPRESSION and isinstance(node, NAMED_EXPRESSION):
-        yield node.target.id  # type: ignore[attr-defined]
-        yield from _bound_names(node.value, in_comprehension)  # type: ignore[attr-defined]  # (not the target, which would be a duplicate)
+        yield node.target.id
+        yield from _bound_names(node.value, in_comprehension)  # (not the target, which would be a duplicate)
         return
     if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store) and not in_comprehension:  # (`del` is handled in _iterate_assignments)
         yield node.id
@@ -242,8 +242,8 @@ def _iterate_assignments(statements: Sequence[ast.AST]) -> Iterator[Assignment]:
             continue
 
         if isinstance(statement, ast.Delete):
-            for target in statement.targets:
-                for node in ast.walk(target):  # e.g., `del a, b` or `del (a, b)`
+            for deleted in statement.targets:
+                for node in ast.walk(deleted):  # e.g., `del a, b` or `del (a, b)`
                     if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Del):
                         yield node.id, DELETED, line_number
 
